@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo"><i class="fa-brands fa-js"></i> JAVASCRIPT</div>
+        <div id="slide-number">Slide 1 of 8</div>
+    </header>
+
+    <div class="slide-container">
+        
+        <div class="slide active" style="text-align: center;">
+            <i class="fa-brands fa-js" style="font-size: 100px; color: var(--js-yellow); margin-bottom: 20px;"></i>
+            <h1>JavaScript: The Language of the Web</h1>
+            <p style="font-size: 22px; color: var(--text-muted); margin-top: 10px;">หลักการทำงาน โครงสร้างพื้นฐาน และการประมวลผล</p>
+            <p style="margin-top: 40px; font-size: 16px; color: var(--js-yellow);">จัดทำโดย: นายภัทรภณ วงค์อนุ <br> นายธิติ แซ่จิว <br> นายกฤติเมธ ฝ่ายขันธ์ <br> นายบุญญฤทธิ์ ช่างสงวน</p>
+        </div>
+
+        <div class="slide">
+            <h2>1. JavaScript คืออะไร?</h2>
+            <div class="grid-2">
+                <div>
+                    <h3><i class="fa-solid fa-graduation-cap" style="color: var(--js-yellow);"></i> ความหมาย</h3>
+                    <p>ภาษาโปรแกรมระดับสูง (<span class="highlight">High-level Scripting Language</span>) ที่ใช้ในการสร้างความเคลื่อนไหวและการตอบสนอง (Interactivity) บนหน้าเว็บไซต์ ทำให้เว็บมีชีวิตชีวา ไม่หยุดนิ่ง</p>
+                </div>
+                <div>
+                    <h3><i class="fa-solid fa-clock-rotate-left" style="color: var(--js-yellow);"></i> ประวัติความเป็นมา</h3>
+                    <p>ถูกคิดค้นขึ้นในปี <b>1995</b> โดย <span class="highlight">Brendan Eich</span> ขณะทำงานที่บริษัท Netscape โดยสร้างร่างแรกเสร็จในเวลาเพียง <b>10 วัน</b> เดิมชื่อ Mocha -> LiveScript -> JavaScript</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>ความสำคัญของ JavaScript</h2>
+            <div class="grid-3" style="margin-top: 20px;">
+                <div class="card">
+                    <i class="fa-solid fa-globe"></i>
+                    <h3>Universal</h3>
+                    <p>รันได้บน Web Browser ทุกตัวในโลกทันที โดยที่ผู้ใช้งานไม่ต้องดาวน์โหลดโปรแกรมใดๆ เพิ่มเติม</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <h3>Full-stack</h3>
+                    <p>ไม่ได้ทำงานแค่หน้าบ้านอีกต่อไป ปัจจุบันสามารถใช้คุมระบบหลังบ้าน (Backend Server) ได้ผ่าน Node.js</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-cubes"></i>
+                    <h3>Ecosystem</h3>
+                    <p>มี Library และ Framework ยอดนิยมระดับโลกที่พร้อมให้ใช้งานและต่อยอด เช่น React, Vue, และ Angular</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>2. การทำงานแบบ Client-side</h2>
+            <div class="grid-2">
+                <div>
+                    <h3><i class="fa-solid fa-laptop-code" style="color: var(--js-yellow);"></i> ประมวลผลที่ฝั่งผู้ใช้</h3>
+                    <p>การทำงานหลักของ JS จะเป็นแบบ <span class="highlight">Client-side Rendering</span> ซึ่งหมายถึง การคำนวณและประมวลผลโค้ดจะทำงานบนเบราว์เซอร์ในเครื่องคอมพิวเตอร์หรือสมาร์ทโฟนของ "ผู้ใช้งาน" เอง</p>
+                    <p><b>ข้อดี:</b> ช่วยลดภาระงานของ Server และตอบสนองต่อผู้ใช้ได้ไวทันใจ เช่น กดเปิดปิดเมนูได้ทันทีโดยไม่ต้องรอโหลดหน้าใหม่</p>
+                </div>
+                <div style="text-align: center; background: #222; padding: 30px; border-radius: 12px;">
+                    <i class="fa-solid fa-server" style="font-size: 50px; color: var(--text-muted);"></i>
+                    <i class="fa-solid fa-arrow-right-left" style="font-size: 30px; color: var(--js-yellow); margin: 0 20px;"></i>
+                    <i class="fa-solid fa-desktop" style="font-size: 50px; color: var(--js-yellow);"></i>
+                    <p style="margin-top: 20px; font-size: 16px;">Server ส่งไฟล์โค้ดมา -> Browser ของลูกค้าเป็นคนรันโค้ด</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>การทำงานร่วมกับ HTML และ CSS</h2>
+            <p style="margin-bottom: 30px;">ในการสร้างหน้าเว็บ 1 หน้า ทั้งสามภาษาจะแบ่งหน้าที่กันทำงานอย่างชัดเจนดังนี้:</p>
+            <div class="grid-3">
+                <div class="card" style="border-bottom-color: #e34c26;">
+                    <h3 style="color: #e34c26;"><i class="fa-html5 fa-brands"></i> HTML</h3>
+                    <p><b>Structure (โครงสร้าง):</b> เปรียบเหมือน "โครงกระดูก" ทำหน้าที่กำหนดเนื้อหา ข้อความ และปุ่มต่างๆ</p>
+                </div>
+                <div class="card" style="border-bottom-color: #264de4;">
+                    <h3 style="color: #264de4;"><i class="fa-css3-alt fa-brands"></i> CSS</h3>
+                    <p><b>Presentation (หน้าตา):</b> เปรียบเหมือน "ผิวหนังและเสื้อผ้า" จัดการเรื่องสีสัน ฟอนต์ และความสวยงาม</p>
+                </div>
+                <div class="card" style="border-bottom-color: var(--js-yellow);">
+                    <h3><i class="fa-square-js fa-brands"></i> JavaScript</h3>
+                    <p><b>Behavior (พฤติกรรม):</b> เปรียบเหมือน "สมองและระบบประสาท" คอยสั่งการเมื่อมีการคลิก หรือการเคลื่อนไหว</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>การประมวลผลผ่าน Web Browser</h2>
+            <div class="grid-2">
+                <div>
+                    <h3><i class="fa-solid fa-gear" style="color: var(--js-yellow);"></i> JavaScript Engine</h3>
+                    <p>ใน Browser จะมีเอนจินพิเศษคอยแปลงโค้ด JS ให้เป็นภาษาเครื่องอย่างรวดเร็ว เช่น <b>V8 Engine</b> ใน Google Chrome</p>
+                </div>
+                <div>
+                    <h3><i class="fa-solid fa-sitemap" style="color: var(--js-yellow);"></i> DOM (Document Object Model)</h3>
+                    <p>JavaScript เข้าควบคุมหน้าเว็บโดยมองโครงสร้าง HTML เป็นต้นไม้รากไม้ เรียกว่า <b>DOM</b> ทำให้มันสามารถสั่งลบ เพิ่ม หรือแก้ไขข้อความบนหน้าเว็บได้ทันที</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>3. โครงสร้างพื้นฐานและการเชื่อมไฟล์</h2>
+            <div class="grid-2">
+                <div>
+                    <p><b>1. Internal JavaScript:</b> เขียนลงในไฟล์ HTML โดยตรง ผ่านแท็ก <code style="color: var(--js-yellow);">&lt;script&gt;</code></p>
+                    <p><b>2. External JavaScript:</b> แยกเขียนโค้ดไว้ในไฟล์นามสกุล <code style="color: var(--js-yellow); opacity:0.8">.js</code> แล้วดึงเข้าไฟล์หลัก (เป็นวิธีที่ดีที่สุด)</p>
+                </div>
+                <div>
+                    <h3>ตัวอย่างการเชื่อมไฟล์ (External)</h3>
+                    <pre><code><span class="c-comment">&lt;!-- วางบรรทัดนี้ไว้ในไฟล์ HTML --&gt;</span>
+&lt;<span class="c-yellow">script</span> <span class="c-yellow">src</span>=<span style="color:#ce9178">"script.js"</span>&gt;&lt;/<span class="c-yellow">script</span>&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>การเขียนคำสั่งเบื้องต้น และ Comment</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>คำสั่งยอดนิยม</h3>
+                    <p><b style="font-family: monospace;">console.log()</b> : สั่งให้แสดงข้อมูลออกทางหน้าจอตรวจสอบหลังบ้าน</p>
+                    <p><b style="font-family: monospace;">alert()</b> : สั่งให้แสดงกล่องข้อความเตือนเด้งขึ้นมาบนหน้าเว็บ</p>
+                </div>
+                <div>
+                    <h3>ตัวอย่างโค้ดจริง</h3>
+                    <pre><code><span class="c-comment">// นี่คือคอมเมนต์แบบบรรทัดเดียว</span>
+<span class="c-yellow">console</span>.log(<span style="color:#ce9178">"Hello World"</span>);
+
+<span class="c-comment">/* นี่คือคอมเมนต์
+แบบหลายบรรทัด */</span>
+<span class="c-yellow">alert</span>(<span style="color:#ce9178">"ยินดีต้อนรับ!"</span>);</code></pre>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button class="btn" id="prev-btn" disabled><i class="fa-solid fa-chevron-left"></i> ย้อนกลับ</button>
+        <div class="dots" id="dots-container"></div>
+        <button class="btn" id="next-btn">ถัดไป <i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
